@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: atlaspay
+data:
+  ASPNETCORE_ENVIRONMENT: "Development"
+  ASPNETCORE_HTTP_PORTS: "8080"
+
+  Kestrel__Endpoints__Http__Url: "http://0.0.0.0:8080"
+
+  AllowedHosts: "atlaspay.test"
+
+  AtlasPay__Apis__FinanceBaseUrl: "http://finance-api:8080"
+  AtlasPay__Apis__IdentityBaseUrl: "http://identity-api:8080"
+  AtlasPay__Apis__NotificationBaseUrl: "http://notification-api:8080"
+
+  AtlasPay__Keycloak__Authority: "http://keycloak.atlaspay.test/realms/atlaspay"
+  AtlasPay__Keycloak__MetadataAddress: "http://keycloak:8080/realms/atlaspay/.well-known/openid-configuration"
+  AtlasPay__Keycloak__TokenEndpoint: "http://keycloak:8080/realms/atlaspay/protocol/openid-connect/token"
+
+  AtlasPay__Keycloak__WebClientId: "atlaspay-web"
+  AtlasPay__Keycloak__OnboardingClientId: "atlaspay-onboarding-service"
+
+  AtlasPay__Application__PublicOrigin: "http://atlaspay.test"
+  AtlasPay__Application__RedirectUrl: "http://atlaspay.test/auth/callback"
+  AtlasPay__Application__SilentRedirectUrl: "http://atlaspay.test/auth/callback"
+  AtlasPay__Application__PostLogoutRedirectUrl: "http://atlaspay.test/"
+  AtlasPay__Application__BffUrl: "http://atlaspay.test"

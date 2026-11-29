@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kafka-topic-initializer
+  namespace: atlaspay
+
+spec:
+  backoffLimit: 3
+
+  template:
+    metadata:
+      labels:
+        app: kafka-topic-initializer
+
+    spec:
+      restartPolicy: OnFailure
+
+      containers:
+        - name: topic-initializer
+          image: docker.io/apache/kafka:3.9.1
+
+          command:
+            - /bin/bash
+            - -c
+            - |
+              echo "Waiting for Kafka to become available..."
+
+              until /opt/kafka/bin/kafka-topics.sh \
+                --bootstrap-server kafka:9092 \
+                --list >/dev/null 2>&1
+              do
+                sleep 5
+              done
+
+              echo "Kafka is available. Creating topics..."
+
+              for topic in \
+                finance.events \
+                identity.user.registered.v1 \
+                finance.events.notification.dlq \
+                identity.user.registered.notification.dlq
+              do
+                /opt/kafka/bin/kafka-topics.sh \
+                  --bootstrap-server kafka:9092 \
+                  --create \
+                  --if-not-exists \
+                  --topic "$topic" \
+                  --partitions 1 \
+                  --replication-factor 1
+              done
+
+              echo "Kafka topics initialized successfully."

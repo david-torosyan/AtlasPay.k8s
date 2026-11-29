@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: kafka
+  namespace: atlaspay
+
+spec:
+  serviceName: kafka-headless
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: kafka
+
+  template:
+    metadata:
+      labels:
+        app: kafka
+
+    spec:
+      terminationGracePeriodSeconds: 60
+
+      containers:
+        - name: kafka
+          image: docker.io/apache/kafka:3.9.1
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: internal
+              containerPort: 9092
+              protocol: TCP
+
+            - name: controller
+              containerPort: 9093
+              protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: kafka-config
+
+          env:
+            - name: KAFKA_HEAP_OPTS
+              value: "-Xms512M -Xmx512M"
+
+          resources:
+            requests:
+              cpu: 250m
+              memory: 768Mi
+            limits:
+              cpu: "1"
+              memory: 1536Mi
+
+          startupProbe:
+            tcpSocket:
+              port: 9092
+            periodSeconds: 10
+            failureThreshold: 30
+
+          readinessProbe:
+            tcpSocket:
+              port: 9092
+            periodSeconds: 10
+            failureThreshold: 3
+
+          livenessProbe:
+            tcpSocket:
+              port: 9092
+            periodSeconds: 20
+            failureThreshold: 3
+
+          volumeMounts:
+            - name: kafka-data
+              mountPath: /var/lib/kafka/data
+
+  volumeClaimTemplates:
+    - metadata:
+        name: kafka-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
