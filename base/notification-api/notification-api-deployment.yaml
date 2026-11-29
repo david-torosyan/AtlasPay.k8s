@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-api
+  namespace: atlaspay
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: notification-api
+
+  template:
+    metadata:
+      labels:
+        app: notification-api
+
+    spec:
+      containers:
+        - name: notification-api
+          image: docker.io/davidtorosyan/atlaspay-notification-api:1.1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: notification-api-config
+
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: atlaspay-database-secrets
+                  key: POSTGRES_PASSWORD
+
+            - name: ConnectionStrings__NotificationDb
+              value: "Host=notification-db;Port=5432;Database=atlaspay_notification;Username=atlaspay;Password=$(POSTGRES_PASSWORD)"
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

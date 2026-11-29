@@ -11,6 +11,7 @@ data:
   Authentication__MetadataAddress: "http://keycloak:8080/realms/atlaspay/.well-known/openid-configuration"
   Authentication__Audience: "atlaspay-identity-api"
   Authentication__RequireHttpsMetadata: "false"
+  Kafka__BootstrapServers: "kafka:9092"
 
   Keycloak__BaseUrl: "http://keycloak:8080"
   Keycloak__Realm: "atlaspay"

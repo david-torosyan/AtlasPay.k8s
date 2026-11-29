@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-api
+  namespace: atlaspay
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: identity-api
+
+  template:
+    metadata:
+      labels:
+        app: identity-api
+
+    spec:
+      containers:
+        - name: identity-api
+          image: docker.io/davidtorosyan/atlaspay-identity-api:1.1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: identity-api-config
+
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: atlaspay-database-secrets
+                  key: POSTGRES_PASSWORD
+
+            - name: ConnectionStrings__IdentityDb
+              value: "Host=identity-db;Port=5432;Database=atlaspay_identity;Username=atlaspay;Password=$(POSTGRES_PASSWORD)"
+
+            - name: Keycloak__ClientSecret
+              valueFrom:
+                secretKeyRef:
+                  name: atlaspay-application-secrets
+                  key: KEYCLOAK_IDENTITY_CLIENT_SECRET
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

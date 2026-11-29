@@ -9,14 +9,28 @@ resources:
   - finance-api/finance-api-service.yaml
 
   - finance-worker/finance-worker-configmap.yaml
+  #- finance-worker/finance-worker-deployment.yaml
+  #- finance-worker/finance-worker-service.yaml
 
   - identity-api/identity-api-configmap.yaml
+  - identity-api/identity-api-deployment.yaml
+  - identity-api/identity-api-service.yaml
+
   - identity-worker/identity-worker-configmap.yaml
+  #- identity-worker/identity-worker-deployment.yaml
+  #- identity-worker/identity-worker-service.yaml
 
   - notification-api/notification-api-configmap.yaml
+  - notification-api/notification-api-deployment.yaml
+  - notification-api/notification-api-service.yaml
+
   - notification-worker/notification-worker-configmap.yaml
+  #- notification-worker/notification-worker-deployment.yaml
+  #- notification-worker/notification-worker-service.yaml
 
   - web-application/web-configmap.yaml
+  #- web-application/web-deployment.yaml
+  #- web-application/web-service.yaml
 
   - policies/resource-quota.yaml
   - policies/limit-range.yaml
