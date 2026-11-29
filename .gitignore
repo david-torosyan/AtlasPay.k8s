@@ -1,1 +1,3 @@
-base/local-secrets/
+# Kubernetes secrets
+**/local-secrets.yaml
+**/local-secrets/
