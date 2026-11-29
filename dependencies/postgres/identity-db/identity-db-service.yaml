@@ -1,0 +1,32 @@
+# Internal application connection
+apiVersion: v1
+kind: Service
+metadata:
+  name: identity-db
+  namespace: atlaspay
+spec:
+  type: ClusterIP
+  selector:
+    app: identity-db
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+      protocol: TCP
+
+---
+# StatefulSet governing service
+apiVersion: v1
+kind: Service
+metadata:
+  name: identity-db-headless
+  namespace: atlaspay
+spec:
+  clusterIP: None
+  selector:
+    app: identity-db
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+      protocol: TCP
