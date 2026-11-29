@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: atlaspay-web
+  namespace: atlaspay
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: atlaspay.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 8080

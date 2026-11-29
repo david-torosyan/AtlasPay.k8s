@@ -31,6 +31,7 @@ resources:
   - web-application/web-configmap.yaml
   - web-application/web-deployment.yaml
   - web-application/web-service.yaml
+  - web-application/ingress.yaml
 
   - policies/resource-quota.yaml
   - policies/limit-range.yaml
