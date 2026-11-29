@@ -38,7 +38,7 @@ spec:
                   key: POSTGRES_PASSWORD
 
             - name: ConnectionStrings__IdentityDb
-              value: "Host=identity-db;Port=5432;Database=atlaspay_identity;Username=atlaspay;Password=$(POSTGRES_PASSWORD)"
+              value: "Host=identity-db;Port=5432;Database=atlaspay_identity;Username=identity_app;Password=$(POSTGRES_PASSWORD)"
 
             - name: Keycloak__ClientSecret
               valueFrom:

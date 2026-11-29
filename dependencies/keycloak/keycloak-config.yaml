@@ -8,7 +8,7 @@ data:
   KC_DB_URL: "jdbc:postgresql://keycloak-db:5432/keycloak"
   KC_DB_USERNAME: "keycloak"
 
-  KC_HOSTNAME: "http://keycloak.atlaspay.test:8080"
-  KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
   KC_HTTP_ENABLED: "true"
+  KC_HOSTNAME: "http://keycloak.atlaspay.test" #"http://keycloak.atlaspay.test:8080"
+  KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
   KC_HEALTH_ENABLED: "true"

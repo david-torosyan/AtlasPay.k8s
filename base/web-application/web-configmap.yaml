@@ -4,7 +4,7 @@ metadata:
   name: web-config
   namespace: atlaspay
 data:
-  ASPNETCORE_ENVIRONMENT: "Development"
+  ASPNETCORE_ENVIRONMENT: "Production"
   ASPNETCORE_HTTP_PORTS: "8080"
 
   Kestrel__Endpoints__Http__Url: "http://0.0.0.0:8080"

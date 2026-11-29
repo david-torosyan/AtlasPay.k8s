@@ -28,8 +28,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: keycloak-config
-            - secretRef:
-                name: keycloak-admin-secret
 
           env:
             - name: KC_DB_PASSWORD
@@ -37,6 +35,17 @@ spec:
                 secretKeyRef:
                   name: atlaspay-database-secrets
                   key: KEYCLOAK_DB_PASSWORD
+
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-admin-secret
+                  key: KEYCLOAK_ADMIN
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-admin-secret
+                  key: KEYCLOAK_ADMIN_PASSWORD
 
           resources:
             requests:
