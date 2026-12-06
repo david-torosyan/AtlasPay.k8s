@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: finance-api-config
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "finance.labels" . | nindent 4 }}
+
+data:
+  {{- range $key, $value := .Values.api.config }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}

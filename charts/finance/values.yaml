@@ -1,0 +1,70 @@
+namespace: atlaspay
+
+api:
+  replicaCount: 1
+
+  image:
+    repository: docker.io/davidtorosyan/atlaspay-finance-api
+    tag: "1.1.0"
+    pullPolicy: IfNotPresent
+
+  service:
+    type: ClusterIP
+    port: 8080
+    targetPort: 8080
+
+  config:
+    ASPNETCORE_ENVIRONMENT: "Development"
+    ASPNETCORE_HTTP_PORTS: "8080"
+    Authentication__Authority: "http://keycloak.atlaspay.test/realms/atlaspay"
+    Authentication__MetadataAddress: "http://keycloak:8080/realms/atlaspay/.well-known/openid-configuration"
+    Authentication__Audience: "atlaspay-finance-api"
+    Authentication__RequireHttpsMetadata: "false"
+    Kafka__BootstrapServers: "kafka:9092"
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+worker:
+  replicaCount: 1
+
+  image:
+    repository: docker.io/davidtorosyan/atlaspay-finance-worker
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+
+  config:
+    DOTNET_ENVIRONMENT: "Development"
+    Kafka__BootstrapServers: "kafka:9092"
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+database:
+  host: finance-db
+  port: 5432
+  name: atlaspay_finance
+  username: atlaspay
+  existingSecret: atlaspay-database-secrets
+  passwordKey: POSTGRES_PASSWORD
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
