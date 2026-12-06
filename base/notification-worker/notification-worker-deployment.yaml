@@ -13,10 +13,19 @@ spec:
       labels:
         app: notification-worker
     spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: notification-worker
           image: docker.io/davidtorosyan/atlaspay-notification-worker:1.0
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           envFrom:
             - configMapRef:
                 name: notification-worker-config

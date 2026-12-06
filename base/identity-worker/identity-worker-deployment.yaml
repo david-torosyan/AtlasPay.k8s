@@ -13,10 +13,19 @@ spec:
       labels:
         app: identity-worker
     spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: identity-worker
           image: docker.io/davidtorosyan/atlaspay-identity-worker:1.0
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           envFrom:
             - configMapRef:
                 name: identity-worker-config

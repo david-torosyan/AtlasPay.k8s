@@ -16,10 +16,21 @@ spec:
         app: notification-api
 
     spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+
       containers:
         - name: notification-api
           image: docker.io/davidtorosyan/atlaspay-notification-api:1.1.0
           imagePullPolicy: IfNotPresent
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
 
           ports:
             - name: http
