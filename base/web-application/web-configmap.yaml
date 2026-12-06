@@ -21,9 +21,12 @@ data:
 
   AtlasPay__Keycloak__WebClientId: "atlaspay-web"
   AtlasPay__Keycloak__OnboardingClientId: "atlaspay-onboarding-service"
+  AtlasPay__Keycloak__Scopes: "openid profile email"
 
   AtlasPay__Application__PublicOrigin: "http://atlaspay.test"
   AtlasPay__Application__RedirectUrl: "http://atlaspay.test/auth/callback"
   AtlasPay__Application__SilentRedirectUrl: "http://atlaspay.test/auth/callback"
   AtlasPay__Application__PostLogoutRedirectUrl: "http://atlaspay.test/"
   AtlasPay__Application__BffUrl: "http://atlaspay.test"
+  AtlasPay__Application__FinanceGatewayPath: "/gateway/finance"
+  AtlasPay__Application__NotificationGatewayPath: "/gateway/notification"

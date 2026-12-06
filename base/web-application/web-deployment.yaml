@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: davidtorosyan/atlaspay-web:1.0
+          image: davidtorosyan/atlaspay-web:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
