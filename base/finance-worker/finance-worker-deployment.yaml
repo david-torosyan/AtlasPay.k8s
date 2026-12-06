@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finance-worker
+  namespace: atlaspay
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finance-worker
+  template:
+    metadata:
+      labels:
+        app: finance-worker
+    spec:
+      containers:
+        - name: finance-worker
+          image: docker.io/davidtorosyan/atlaspay-finance-worker:1.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: finance-worker-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: atlaspay-database-secrets
+                  key: POSTGRES_PASSWORD
+            - name: ConnectionStrings__FinanceDatabase
+              value: "Host=finance-db;Port=5432;Database=atlaspay_finance;Username=atlaspay;Password=$(POSTGRES_PASSWORD)"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi

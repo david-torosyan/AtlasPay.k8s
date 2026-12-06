@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
   - keycloak-ingress.yaml
+  - mailpit-ingress.yaml
