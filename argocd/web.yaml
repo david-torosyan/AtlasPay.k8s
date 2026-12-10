@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: web
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/david-torosyan/AtlasPay.k8s.git
+    targetRevision: HEAD
+    path: charts/web
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: atlaspay
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
