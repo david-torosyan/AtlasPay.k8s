@@ -1,7 +1,7 @@
 namespace: atlaspay
 
 api:
-  replicaCount: 2
+  replicaCount: 1
 
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-api
