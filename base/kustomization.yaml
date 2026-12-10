@@ -4,18 +4,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
 
-  - notification-api/notification-api-configmap.yaml
-  - notification-api/notification-api-deployment.yaml
-  - notification-api/notification-api-service.yaml
-
-  - notification-worker/notification-worker-configmap.yaml
-  - notification-worker/notification-worker-deployment.yaml
-
-  - web-application/web-configmap.yaml
-  - web-application/web-deployment.yaml
-  - web-application/web-service.yaml
-  - web-application/ingress.yaml
-
   - policies/resource-quota.yaml
   - policies/limit-range.yaml
 

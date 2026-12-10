@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notification-api-config
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "notification.labels" . | nindent 4 }}
+
+data:
+  {{- range $key, $value := .Values.api.config }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
