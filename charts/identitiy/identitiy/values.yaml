@@ -1,0 +1,81 @@
+namespace: atlaspay
+appName: identity-api
+
+api:
+  replicaCount: 1
+
+  image:
+    repository: docker.io/davidtorosyan/atlaspay-identity-api
+    tag: 1.1.0
+    pullPolicy: IfNotPresent
+  
+  service:
+    type: ClusterIP
+    port: 8080
+    targetPort: 8080
+
+  config:
+    ASPNETCORE_ENVIRONMENT: "Development"
+    ASPNETCORE_HTTP_PORTS: "8080"
+
+    Authentication__Authority: "http://keycloak.atlaspay.test/realms/atlaspay"
+    Authentication__MetadataAddress: "http://keycloak:8080/realms/atlaspay/.well-known/openid-configuration"
+    Authentication__Audience: "atlaspay-identity-api"
+    Authentication__RequireHttpsMetadata: "false"
+    Kafka__BootstrapServers: "kafka:9092"
+
+    Keycloak__BaseUrl: "http://keycloak:8080"
+    Keycloak__Realm: "atlaspay"
+    Keycloak__ClientId: "atlaspay-identity-api"
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+worker:
+  replicaCount: 1
+
+  image:
+  repository: docker.io/davidtorosyan/atlaspay-identity-worker
+  tag: 1.0
+  pullPolicy: IfNotPresent
+
+  config:
+    DOTNET_ENVIRONMENT: "Development"
+    Kafka__BootstrapServers: "kafka:9092"
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+keycloak:
+  existingSecret: atlaspay-application-secrets
+  secretKey: KEYCLOAK_IDENTITY_CLIENT_SECRET
+
+database:
+  host: identity-db
+  port: 5432
+  name: atlaspay_identity
+  username: identity_app
+  existingSecret: atlaspay-database-secrets
+  passwordKey: POSTGRES_PASSWORD
+
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL

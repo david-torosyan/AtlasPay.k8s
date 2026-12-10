@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: identity-worker-config
+  namespace: atlaspay
+data:
+  DOTNET_ENVIRONMENT: "Development"
+  Kafka__BootstrapServers: "kafka:9092"

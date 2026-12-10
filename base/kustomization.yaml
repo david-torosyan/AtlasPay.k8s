@@ -4,13 +4,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
 
-  - identity-api/identity-api-configmap.yaml
-  - identity-api/identity-api-deployment.yaml
-  - identity-api/identity-api-service.yaml
-
-  - identity-worker/identity-worker-configmap.yaml
-  - identity-worker/identity-worker-deployment.yaml
-
   - notification-api/notification-api-configmap.yaml
   - notification-api/notification-api-deployment.yaml
   - notification-api/notification-api-service.yaml
