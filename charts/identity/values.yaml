@@ -40,9 +40,9 @@ worker:
   replicaCount: 1
 
   image:
-  repository: docker.io/davidtorosyan/atlaspay-identity-worker
-  tag: 1.0
-  pullPolicy: IfNotPresent
+    repository: docker.io/davidtorosyan/atlaspay-identity-worker
+    tag: "1.0"
+    pullPolicy: IfNotPresent
 
   config:
     DOTNET_ENVIRONMENT: "Development"

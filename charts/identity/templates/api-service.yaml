@@ -3,6 +3,7 @@ kind: Service
 metadata:
   name: {{ .Values.appName }}
   namespace: {{ .Values.namespace }}
+  labels: {{- include "identity.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.api.service.type }}
   selector:
