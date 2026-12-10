@@ -4,13 +4,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
 
-  - finance-api/finance-api-configmap.yaml
-  - finance-api/finance-api-deployment.yaml
-  - finance-api/finance-api-service.yaml
-
-  - finance-worker/finance-worker-configmap.yaml
-  - finance-worker/finance-worker-deployment.yaml
-
   - identity-api/identity-api-configmap.yaml
   - identity-api/identity-api-deployment.yaml
   - identity-api/identity-api-service.yaml
