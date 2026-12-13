@@ -1,19 +1,15 @@
 namespace: atlaspay
-
 api:
   replicaCount: 1
-
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-api
     tag: "1.1.0"
-    digest: ""
+    digest: "sha256:da16dbb67ddd210f51622d0b820fa07e2bf76cf4380eecb52fc824d7d0959320"
     pullPolicy: IfNotPresent
-
   service:
     type: ClusterIP
     port: 8080
     targetPort: 8080
-
   config:
     ASPNETCORE_ENVIRONMENT: "Development"
     ASPNETCORE_HTTP_PORTS: "8080"
@@ -22,7 +18,6 @@ api:
     Authentication__Audience: "atlaspay-finance-api"
     Authentication__RequireHttpsMetadata: "false"
     Kafka__BootstrapServers: "kafka:9092"
-
   resources:
     requests:
       cpu: 100m
@@ -30,20 +25,16 @@ api:
     limits:
       cpu: 500m
       memory: 512Mi
-
 worker:
   replicaCount: 1
-
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-worker
     tag: "1.0"
-    digest: ""
+    digest: "sha256:46b7f5a472841b3e9f5745982e68701f9cecc6e68bcfa5b2a19dbeaf7a5e8d62"
     pullPolicy: IfNotPresent
-
   config:
     DOTNET_ENVIRONMENT: "Development"
     Kafka__BootstrapServers: "kafka:9092"
-
   resources:
     requests:
       cpu: 100m
@@ -51,7 +42,6 @@ worker:
     limits:
       cpu: 250m
       memory: 256Mi
-
 database:
   host: finance-db
   port: 5432
@@ -59,12 +49,10 @@ database:
   username: atlaspay
   existingSecret: atlaspay-database-secrets
   passwordKey: POSTGRES_PASSWORD
-
 podSecurityContext:
   runAsNonRoot: true
   seccompProfile:
     type: RuntimeDefault
-
 securityContext:
   allowPrivilegeEscalation: false
   capabilities:
