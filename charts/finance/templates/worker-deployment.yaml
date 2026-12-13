@@ -27,7 +27,11 @@ spec:
       containers:
         - name: finance-worker
 
+          {{- if .Values.worker.image.digest }}
+          image: "{{ .Values.worker.image.repository }}@{{ .Values.worker.image.digest }}"
+          {{- else }}
           image: "{{ .Values.worker.image.repository }}:{{ .Values.worker.image.tag }}"
+          {{- end }}
           imagePullPolicy: {{ .Values.worker.image.pullPolicy }}
 
           securityContext:
