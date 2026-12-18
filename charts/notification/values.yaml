@@ -1,18 +1,15 @@
 namespace: atlaspay
-
 api:
   replicaCount: 1
-
   image:
     repository: docker.io/davidtorosyan/atlaspay-notification-api
     tag: "1.1.0"
     pullPolicy: IfNotPresent
-
+    digest: sha256:911eb336e0e34bf09bcb323b8886c099cda3ab379a25759e42e19576b41beeb6
   service:
     type: ClusterIP
     port: 8080
     targetPort: 8080
-
   config:
     ASPNETCORE_ENVIRONMENT: "Development"
     ASPNETCORE_HTTP_PORTS: "8080"
@@ -20,7 +17,6 @@ api:
     Authentication__MetadataAddress: "http://keycloak:8080/realms/atlaspay/.well-known/openid-configuration"
     Authentication__Audience: "atlaspay-notification-api"
     Authentication__RequireHttpsMetadata: "false"
-
   resources:
     requests:
       cpu: 100m
@@ -28,22 +24,19 @@ api:
     limits:
       cpu: 500m
       memory: 512Mi
-
 worker:
   replicaCount: 1
-
   image:
     repository: docker.io/davidtorosyan/atlaspay-notification-worker
     tag: "1.0"
     pullPolicy: IfNotPresent
-
+    digest: sha256:5973cb480e2fe830bbf326f1f4fc8b769ca56ec197a71848eca8ec61f1d8201b
   config:
     DOTNET_ENVIRONMENT: "Development"
     Kafka__BootstrapServers: "kafka:9092"
     Email__FromAddress: "notifications@atlaspay.local"
     Email__Smtp__Host: "mailpit"
     Email__Smtp__Port: "1025"
-
   resources:
     requests:
       cpu: 100m
@@ -51,7 +44,6 @@ worker:
     limits:
       cpu: 250m
       memory: 256Mi
-
 database:
   host: notification-db
   port: 5432
@@ -59,12 +51,10 @@ database:
   username: atlaspay
   existingSecret: atlaspay-database-secrets
   passwordKey: POSTGRES_PASSWORD
-
 podSecurityContext:
   runAsNonRoot: true
   seccompProfile:
     type: RuntimeDefault
-
 securityContext:
   allowPrivilegeEscalation: false
   capabilities:
