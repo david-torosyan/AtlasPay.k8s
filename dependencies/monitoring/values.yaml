@@ -1,6 +1,7 @@
 prometheus:
   prometheusSpec:
     retention: 24h
+    enableOTLPReceiver: true
 
     resources:
       requests:
