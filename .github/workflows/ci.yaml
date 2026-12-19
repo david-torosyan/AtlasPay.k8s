@@ -1,0 +1,53 @@
+name: Kubernetes CI
+
+on:
+  push:
+    branches:
+    - main
+
+  pull_request:
+    branches:
+    - main
+
+  workflow_dispatch:
+
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-helm:
+    name: Validate ${{ matrix.chart }}
+    strategy:
+      fail-fast: false
+      matrix:
+        chart:
+        - finance
+        - identity
+        - notification
+        - web
+
+    uses: david-torosyan/AtlasPay.Workflows/.github/workflows/kubernetes-validate.yaml@COMMIT_SHA
+    with:
+      format: helm
+      path: charts/${{ matrix.chart }}
+      release-name: ${{ matrix.chart }}
+      kubernetes-version: "1.37.0"
+
+    validate-kustomize:
+      uses: david-torosyan/AtlasPay.Workflows/.github/workflows/kubernetes-validate.yaml@COMMIT_SHA
+      with:
+        format: kustomize
+        path: .
+        kubernetes-version: "1.37.0"
+
+    validate-argocd:
+      uses: david-torosyan/AtlasPay.Workflows/.github/workflows/kubernetes-validate.yaml@COMMIT_SHA
+      with:
+        format: raw
+        path: argocd
+        kubernetes-version: "1.37.0"
