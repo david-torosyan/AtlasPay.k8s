@@ -2,33 +2,31 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - kafka/kafka-config.yaml
-  - kafka/kafka-service.yaml
-  - kafka/kafka-headless.yaml
-  - kafka/kafka-statefulset.yaml
-  - kafka/kafka-topic-job.yaml
+- kafka/kafka-config.yaml
+- kafka/kafka-service.yaml
+- kafka/kafka-headless.yaml
+- kafka/kafka-statefulset.yaml
+- kafka/kafka-topic-job.yaml
 
-  - keycloak/keycloak-config.yaml
-  - keycloak/keycloak-service.yaml
-  - keycloak/keycloak-deployment.yaml
+- keycloak/keycloak-config.yaml
+- keycloak/keycloak-service.yaml
+- keycloak/keycloak-deployment.yaml
 
-  - mailpit/mailpit-service.yaml
-  - mailpit/mailpit-deployment.yaml
+- mailpit/mailpit-service.yaml
+- mailpit/mailpit-deployment.yaml
 
-  - postgres/keycloak-db/keycloak-db-config.yaml
-  - postgres/keycloak-db/keycloak-db-service.yaml
-  - postgres/keycloak-db/keycloak-db-statefulset.yaml
+- postgres/keycloak-db/keycloak-db-config.yaml
+- postgres/keycloak-db/keycloak-db-service.yaml
+- postgres/keycloak-db/keycloak-db-statefulset.yaml
 
-  - postgres/finance-db/finance-db-config.yaml
-  - postgres/finance-db/finance-db-service.yaml
-  - postgres/finance-db/finance-db-statefulset.yaml
+- postgres/finance-db/finance-db-config.yaml
+- postgres/finance-db/finance-db-service.yaml
+- postgres/finance-db/finance-db-statefulset.yaml
 
-  - postgres/identity-db/identity-db-config.yaml
-  - postgres/identity-db/identity-db-service.yaml
-  - postgres/identity-db/identity-db-statefulset.yaml
+- postgres/identity-db/identity-db-config.yaml
+- postgres/identity-db/identity-db-service.yaml
+- postgres/identity-db/identity-db-statefulset.yaml
 
-  - postgres/notification-db/notification-db-config.yaml
-  - postgres/notification-db/notification-db-service.yaml
-  - postgres/notification-db/notification-db-statefulset.yaml
-
-  - local-secrets.yaml
+- postgres/notification-db/notification-db-config.yaml
+- postgres/notification-db/notification-db-service.yaml
+- postgres/notification-db/notification-db-statefulset.yaml
