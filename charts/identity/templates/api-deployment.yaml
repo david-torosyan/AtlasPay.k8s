@@ -24,7 +24,12 @@ spec:
       
       containers:
         - name: {{ .Values.appName }}
-          image: {{ .Values.api.image.repository}}:{{ .Values.api.image.tag }}
+        
+          {{- if .Values.api.image.digest }}
+          image: "{{ .Values.api.image.repository }}@{{ .Values.api.image.digest }}"
+          {{- else }}
+          image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          {{- end }}
           imagePullPolicy: {{ .Values.api.image.pullPolicy }}
 
           securityContext:

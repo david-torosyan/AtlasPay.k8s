@@ -19,8 +19,14 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
         - name: notification-api
+
+          {{- if .Values.api.image.digest }}
+          image: "{{ .Values.api.image.repository }}@{{ .Values.api.image.digest }}"
+          {{- else }}
           image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          {{- end }}
           imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           ports:

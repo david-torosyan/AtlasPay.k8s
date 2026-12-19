@@ -19,8 +19,14 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
         - name: identity-worker
+
+          {{- if .Values.worker.image.digest }}
+          image: "{{ .Values.worker.image.repository }}@{{ .Values.worker.image.digest }}"
+          {{- else }}
           image: "{{ .Values.worker.image.repository }}:{{ .Values.worker.image.tag }}"
+          {{- end }}
           imagePullPolicy: {{ .Values.worker.image.pullPolicy }}
+          
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           envFrom:
