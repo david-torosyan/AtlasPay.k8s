@@ -48,19 +48,28 @@ spec:
             httpGet:
               path: /health
               port: http
+              httpHeaders:
+                - name: Host
+                  value: atlaspay.test
             periodSeconds: 5
             failureThreshold: 30
-
+          
           readinessProbe:
             httpGet:
               path: /health
               port: http
+              httpHeaders:
+                - name: Host
+                  value: atlaspay.test
             periodSeconds: 10
             failureThreshold: 3
-
+          
           livenessProbe:
             httpGet:
               path: /health
               port: http
+              httpHeaders:
+                - name: Host
+                  value: atlaspay.test
             periodSeconds: 20
             failureThreshold: 3
