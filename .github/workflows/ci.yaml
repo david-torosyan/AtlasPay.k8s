@@ -44,6 +44,7 @@ jobs:
       format: kustomize
       path: .
       kubernetes-version: "1.37.0"
+
   validate-argocd:
     uses: david-torosyan/AtlasPay.Workflows/.github/workflows/kubernetes-validate.yaml@72d2446067e99fa6e0a3bd69462ef8f7289ac26d
     with:
