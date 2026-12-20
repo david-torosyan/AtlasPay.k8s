@@ -11,6 +11,8 @@ spec:
       app: notification-api
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/api-configmap.yaml") . | sha256sum }}
       labels:
         app: notification-api
         {{- include "notification.labels" . | nindent 8 }}

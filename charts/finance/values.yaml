@@ -40,6 +40,9 @@ worker:
     DOTNET_ENVIRONMENT: "Development"
     Kafka__BootstrapServers: "kafka:9092"
     Telemetry__MetricsEndpoint: "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/otlp/v1/metrics"
+    Telemetry__Tracing__Enabled: "true"
+    Telemetry__Tracing__Endpoint: "http://alloy.monitoring.svc.cluster.local:4318/v1/traces"
+    Telemetry__Tracing__SamplingRatio: "1.0"
   resources:
     requests:
       cpu: 100m

@@ -32,6 +32,9 @@ config:
   AtlasPay__Application__FinanceGatewayPath: "/gateway/finance"
   AtlasPay__Application__NotificationGatewayPath: "/gateway/notification"
   Telemetry__MetricsEndpoint: "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/otlp/v1/metrics"
+  Telemetry__Tracing__Enabled: "true"
+  Telemetry__Tracing__Endpoint: "http://alloy.monitoring.svc.cluster.local:4318/v1/traces"
+  Telemetry__Tracing__SamplingRatio: "1.0"
 onboarding:
   existingSecret: atlaspay-application-secrets
   secretKey: ONBOARDING_CLIENT_SECRET

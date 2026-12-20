@@ -11,6 +11,8 @@ spec:
       app: notification-worker
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/worker-configmap.yaml") . | sha256sum }}
       labels:
         app: notification-worker
         {{- include "notification.labels" . | nindent 8 }}

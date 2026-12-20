@@ -11,6 +11,8 @@ spec:
       app: {{ .Values.name }}
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
       labels:
         app: {{ .Values.name }}
         {{- include "web.labels" . | nindent 8 }}
