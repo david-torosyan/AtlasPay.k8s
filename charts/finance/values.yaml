@@ -4,7 +4,7 @@ api:
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-api
     tag: "1.1.0"
-    digest: "sha256:7bddeda3fd77a112698e159fc1b951de62fece2f6723f908a6791cc829095566"
+    digest: "sha256:e0a6e5767cdcefceddff0db6fb833e9f65e811311953e120b1e4bd11bb323f9e"
     pullPolicy: IfNotPresent
   service:
     type: ClusterIP
@@ -31,7 +31,7 @@ worker:
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-worker
     tag: "1.0"
-    digest: "sha256:84383363d6ecbaabcb6abf29b64e9a78db44e6987d835f335cea87cc7735b432"
+    digest: "sha256:4e1a7a84cca6727826f48bfaea3552af53065e96d56b6c94e0d272e6c4194dab"
     pullPolicy: IfNotPresent
   config:
     DOTNET_ENVIRONMENT: "Development"
@@ -59,4 +59,4 @@ securityContext:
   allowPrivilegeEscalation: false
   capabilities:
     drop:
-    - ALL
+      - ALL
