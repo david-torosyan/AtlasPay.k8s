@@ -5,7 +5,7 @@ image:
   repository: davidtorosyan/atlaspay-web
   tag: "1.1"
   pullPolicy: IfNotPresent
-  digest: sha256:056fea171a1c8fc4b055fc2317fd3ac933b32d9525bb1195a79d44c1d697c5af
+  digest: sha256:fdb989df73531dc9210aa1a2a3ab67e99520201588fb823756df66c8a24219cf
 service:
   type: ClusterIP
   port: 8080
@@ -49,4 +49,4 @@ securityContext:
   allowPrivilegeEscalation: false
   capabilities:
     drop:
-    - ALL
+      - ALL

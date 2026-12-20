@@ -5,7 +5,7 @@ api:
     repository: docker.io/davidtorosyan/atlaspay-notification-api
     tag: "1.1.0"
     pullPolicy: IfNotPresent
-    digest: sha256:525e52e4eb36c156b9827745c76395f08c700226727c86fc774038ed41f78255
+    digest: sha256:263f1efd1f30587445cee64220441508a82bc7adee7133ab4bdc90bcbe181d7c
   service:
     type: ClusterIP
     port: 8080
@@ -31,7 +31,7 @@ worker:
     repository: docker.io/davidtorosyan/atlaspay-notification-worker
     tag: "1.0"
     pullPolicy: IfNotPresent
-    digest: sha256:f8570ba81dbdb24de0fcdc1c3696badec4f1e7f5b92e502c52da5bb5129d7eb3
+    digest: sha256:705c31d8895feac506d28d159aea2be5f7bbf1596bacd52a2621376ba113c34e
   config:
     DOTNET_ENVIRONMENT: "Development"
     Kafka__BootstrapServers: "kafka:9092"
