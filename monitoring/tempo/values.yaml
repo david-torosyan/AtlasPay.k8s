@@ -1,0 +1,25 @@
+﻿persistence:
+  enabled: true
+  size: 5Gi
+replicas: 1
+service:
+  type: ClusterIP
+tempo:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+  resources:
+    limits:
+      cpu: 500m
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 256Mi
+  retention: 24h
+  storage:
+    trace:
+      backend: local

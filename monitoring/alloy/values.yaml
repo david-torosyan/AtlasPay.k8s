@@ -1,28 +1,16 @@
-controller:
-  type: deployment
-  replicas: 1
-  # Two unclustered collectors would tail the same pods during a rolling update.
-  updateStrategy:
-    type: Recreate
-
-rbac:
-  create: true
-
-serviceAccount:
-  create: true
-
 alloy:
-  resources:
-    requests:
-      cpu: 100m
-      memory: 128Mi
-    limits:
-      cpu: 500m
-      memory: 512Mi
+  extraPorts:
+  - name: otlp-grpc
+    port: 4317
+    targetPort: 4317
+    protocol: TCP
+
+  - name: otlp-http
+    port: 4318
+    targetPort: 4318
+    protocol: TCP
 
   configMap:
-    create: true
-
     content: |
       logging {
         level = "info"
@@ -81,7 +69,7 @@ alloy:
       loki.process "atlaspay" {
         forward_to = [loki.write.default.receiver]
 
-        // Sidecars and infrastructure bypass parsing. Keep the original line.
+        // .NET structured JSON logging
         stage.match {
           selector = `{container=~"((finance|identity|notification)-(api|worker)|web)"}`
 
@@ -109,17 +97,96 @@ alloy:
 
           stage.template {
             source = "level"
-            template = "{{ `{{ ToLower .Value }}` }}"
+            template = {{ printf "%q" `{{ if .Value }}{{ ToLower .Value }}{{ end }}` }}
           }
 
           stage.labels {
             values = { level = "" }
           }
         }
+
+        // PostgreSQL plaintext logging
+        stage.match {
+          selector = "{namespace=\"atlaspay\", container=\"postgres\"}"
+
+          stage.regex {
+            expression = "^[0-9]{4}-[0-9]{2}-[0-9]{2} .*\\[[0-9]+\\]\\s+(?P<pg_level>DEBUG[1-5]?|LOG|INFO|NOTICE|WARNING|ERROR|FATAL|PANIC):"
+          }
+
+          stage.template {
+            source = "pg_level"
+            template = {{ printf "%q" `{{ if .Value }}{{ if or (eq .Value "LOG") (eq .Value "INFO") (eq .Value "NOTICE") }}info{{ else if eq .Value "WARNING" }}warn{{ else if eq .Value "PANIC" }}critical{{ else if hasPrefix "DEBUG" .Value }}debug{{ else }}{{ ToLower .Value }}{{ end }}{{ end }}` }}
+          }
+
+          stage.labels {
+            values = {
+              level = "pg_level",
+            }
+          }
+        }
       }
 
+      // Export logs to Loki
       loki.write "default" {
         endpoint {
           url = "http://loki-gateway.monitoring.svc.cluster.local/loki/api/v1/push"
         }
       }
+
+      // Receive traces from AtlasPay applications
+      otelcol.receiver.otlp "atlaspay" {
+        grpc {
+          endpoint = "0.0.0.0:4317"
+        }
+
+        http {
+          endpoint = "0.0.0.0:4318"
+        }
+
+        output {
+          traces = [otelcol.processor.batch.atlaspay.input]
+        }
+      }
+
+      // Batch distributed traces
+      otelcol.processor.batch "atlaspay" {
+        timeout = "5s"
+        send_batch_size = 512
+
+        output {
+          traces = [otelcol.exporter.otlp.tempo.input]
+        }
+      }
+
+      // Export traces to Tempo
+      otelcol.exporter.otlp "tempo" {
+        client {
+          endpoint = "tempo.monitoring.svc.cluster.local:4317"
+
+          tls {
+            insecure = true
+          }
+        }
+      }
+
+    create: true
+
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+controller:
+  replicas: 1
+  type: deployment
+  updateStrategy:
+    type: Recreate
+
+rbac:
+  create: true
+
+serviceAccount:
+  create: true
