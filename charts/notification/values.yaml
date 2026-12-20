@@ -17,6 +17,7 @@ api:
     Authentication__MetadataAddress: "http://keycloak:8080/realms/atlaspay/.well-known/openid-configuration"
     Authentication__Audience: "atlaspay-notification-api"
     Authentication__RequireHttpsMetadata: "false"
+    Telemetry__MetricsEndpoint: "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/otlp/v1/metrics"
   resources:
     requests:
       cpu: 100m
@@ -37,6 +38,7 @@ worker:
     Email__FromAddress: "notifications@atlaspay.local"
     Email__Smtp__Host: "mailpit"
     Email__Smtp__Port: "1025"
+    Telemetry__MetricsEndpoint: "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/otlp/v1/metrics"
   resources:
     requests:
       cpu: 100m
@@ -59,4 +61,4 @@ securityContext:
   allowPrivilegeEscalation: false
   capabilities:
     drop:
-      - ALL
+    - ALL
