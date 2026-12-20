@@ -6,7 +6,7 @@ api:
     repository: docker.io/davidtorosyan/atlaspay-identity-api
     tag: 1.1.0
     pullPolicy: IfNotPresent
-    digest: sha256:d4437df1ad3f58cc47f9478f8c3225b616834bd111f96006e5aaaac69b47ba8d
+    digest: sha256:7c6cd5350937c7311c0926abb05991847964e60254c93966660fdde9e8eefe5d
   service:
     type: ClusterIP
     port: 8080
@@ -35,7 +35,7 @@ worker:
     repository: docker.io/davidtorosyan/atlaspay-identity-worker
     tag: "1.0"
     pullPolicy: IfNotPresent
-    digest: sha256:a4ac65879a6a298e6917d3cb99abf561fcb64ffa69c9f5e5f655c24eea255ab5
+    digest: sha256:c47fd4d188aa1d79225d72d7848801239e01039ceb82c7282e7772635032b1cd
   config:
     DOTNET_ENVIRONMENT: "Development"
     Kafka__BootstrapServers: "kafka:9092"
