@@ -22,6 +22,7 @@ api:
     Keycloak__BaseUrl: "http://keycloak:8080"
     Keycloak__Realm: "atlaspay"
     Keycloak__ClientId: "atlaspay-identity-api"
+    Telemetry__MetricsEndpoint: "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/otlp/v1/metrics"
   resources:
     requests:
       cpu: 100m
@@ -39,6 +40,7 @@ worker:
   config:
     DOTNET_ENVIRONMENT: "Development"
     Kafka__BootstrapServers: "kafka:9092"
+    Telemetry__MetricsEndpoint: "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/otlp/v1/metrics"
   resources:
     requests:
       cpu: 100m
@@ -64,4 +66,4 @@ securityContext:
   allowPrivilegeEscalation: false
   capabilities:
     drop:
-      - ALL
+    - ALL
