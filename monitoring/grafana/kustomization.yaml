@@ -24,7 +24,29 @@ configMapGenerator:
   files:
   - dashboards/opentelemetry-metrics.json
 
+- name: grafana-dashboard-distributed-tracing
+  files:
+  - dashboards/distributed-tracing.json
+
+- name: grafana-dashboard-k6-load-testing
+  files:
+  - dashboards/k6-load-testing.json
+
+- name: grafana-dashboard-kafka-events
+  files:
+  - dashboards/kafka-events.json
+
+- name: grafana-dashboard-kubernetes-resources
+  files:
+  - dashboards/kubernetes-resources.json
+
+- name: grafana-dashboard-platform-overview
+  files:
+  - dashboards/platform-overview.json
+
 generatorOptions:
+  annotations:
+    atlaspay-folder: /tmp/dashboards/AtlasPay
   disableNameSuffixHash: true
   labels:
     grafana_dashboard: "1"

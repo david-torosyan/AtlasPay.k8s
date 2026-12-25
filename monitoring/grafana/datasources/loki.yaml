@@ -22,3 +22,9 @@ data:
       editable: false
       jsonData:
         pdcInjected: false
+        derivedFields:
+        - name: TraceId
+          matcherRegex: '"?TraceId"?\s*[:=]\s*"?([0-9a-fA-F]{32})'
+          datasourceUid: fg7vpwxcub8xsc
+          url: '$${__value.raw}'
+          urlDisplayLabel: Open trace

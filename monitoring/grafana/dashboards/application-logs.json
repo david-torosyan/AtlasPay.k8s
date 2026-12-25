@@ -1,359 +1,522 @@
 {
-  "apiVersion": "dashboard.grafana.app/v2",
-  "kind": "Dashboard",
-  "metadata": {
-    "name": "adz8bzr",
-    "namespace": "default",
-    "uid": "1c375034-4976-4ac8-8e57-98a96e4be487",
-    "resourceVersion": "1797790217079010",
-    "generation": 13,
-    "creationTimestamp": "2026-12-20T17:57:40Z",
-    "labels": {
-      "grafana.app/deprecatedInternalID": "3611364651008"
-    },
-    "annotations": {
-      "grafana.app/createdBy": "user:ag7rxn1atqu4gb",
-      "grafana.app/saved-from-ui": "Grafana v13.4.0 (e360c799ed)",
-      "grafana.app/updatedBy": "user:ag7rxn1atqu4gb",
-      "grafana.app/updatedTimestamp": "2026-12-20T18:10:17Z"
-    }
+  "uid": "adz8bzr",
+  "title": "AtlasPay — Application Logs",
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": false,
+  "tags": [
+    "AtlasPay"
+  ],
+  "timezone": "browser",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
   },
-  "spec": {
-    "annotations": [
-      {
-        "kind": "AnnotationQuery",
-        "spec": {
-          "query": {
-            "kind": "DataQuery",
-            "group": "grafana",
-            "version": "v0",
-            "datasource": {
-              "name": "-- Grafana --"
-            },
-            "spec": {}
-          },
-          "enable": true,
-          "hide": true,
-          "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations & Alerts",
-          "builtIn": true
-        }
-      }
-    ],
-    "cursorSync": "Off",
-    "editable": true,
-    "elements": {
-      "panel-1": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1,
-          "title": "API Logs",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "cg7v1co2tyk8we"
-                      },
-                      "spec": {
-                        "direction": "backward",
-                        "editorMode": "code",
-                        "expr": "{namespace=\"atlaspay\", container=~\"${service:raw}(-api)?\"}\r\n| detected_level=~\"${severity:raw}\"\r\n| json\r\n| drop __error__, __error_details__\r\n| line_format `{{if .Message}}{{.Message}}{{else}}{{__line__}}{{end}}`",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "logs",
-            "version": "13.4.0",
-            "spec": {
-              "options": {
-                "dedupStrategy": "none",
-                "detailsMode": "inline",
-                "enableInfiniteScrolling": false,
-                "enableLogDetails": true,
-                "prettifyLogMessage": true,
-                "showControls": false,
-                "showFieldSelector": false,
-                "showLevel": true,
-                "showLogAttributes": true,
-                "showTime": true,
-                "sortOrder": "Descending",
-                "timestampResolution": "ms",
-                "unwrappedColumns": false,
-                "wrapLogMessage": false
-              },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-2": {
-        "kind": "Panel",
-        "spec": {
-          "id": 2,
-          "title": "Database Logs",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "cg7v1co2tyk8we"
-                      },
-                      "spec": {
-                        "direction": "backward",
-                        "editorMode": "code",
-                        "expr": "{namespace=\"atlaspay\", pod=~\"${service:raw}-db-.*\", container=\"postgres\"}\r\n| regexp `\\[[0-9]+\\]\\s+(?P<pg_level>[A-Z0-9]+):`\r\n| label_format db_level=`{{if eq .pg_level \"LOG\"}}info{{else if eq .pg_level \"INFO\"}}info{{else if eq .pg_level \"NOTICE\"}}info{{else if eq .pg_level \"WARNING\"}}warn{{else if eq .pg_level \"ERROR\"}}error{{else if eq .pg_level \"FATAL\"}}fatal{{else if eq .pg_level \"PANIC\"}}critical{{else if .detected_level}}{{.detected_level}}{{else}}unknown{{end}}`\r\n| db_level=~\"${severity:raw}\"",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "logs",
-            "version": "13.4.0",
-            "spec": {
-              "options": {
-                "dedupStrategy": "none",
-                "detailsMode": "inline",
-                "enableInfiniteScrolling": false,
-                "enableLogDetails": true,
-                "prettifyLogMessage": true,
-                "showControls": false,
-                "showFieldSelector": false,
-                "showLevel": true,
-                "showLogAttributes": true,
-                "showTime": true,
-                "sortOrder": "Descending",
-                "timestampResolution": "ms",
-                "unwrappedColumns": false,
-                "wrapLogMessage": false
-              },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-3": {
-        "kind": "Panel",
-        "spec": {
-          "id": 3,
-          "title": "Worker Logs",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "cg7v1co2tyk8we"
-                      },
-                      "spec": {
-                        "direction": "backward",
-                        "editorMode": "code",
-                        "expr": "{namespace=\"atlaspay\", container=\"${service}-worker\"}\r\n| detected_level=~\"${severity:raw}\"\r\n| json\r\n| drop __error__, __error_details__\r\n| line_format `{{if .Message}}{{.Message}}{{else}}{{__line__}}{{end}}`",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "logs",
-            "version": "13.4.0",
-            "spec": {
-              "options": {
-                "dedupStrategy": "none",
-                "detailsMode": "inline",
-                "enableInfiniteScrolling": false,
-                "enableLogDetails": true,
-                "prettifyLogMessage": true,
-                "showControls": false,
-                "showFieldSelector": false,
-                "showLevel": true,
-                "showLogAttributes": true,
-                "showTime": true,
-                "sortOrder": "Descending",
-                "timestampResolution": "ms",
-                "unwrappedColumns": false,
-                "wrapLogMessage": false
-              },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
-              }
-            }
-          }
-        }
-      }
-    },
-    "layout": {
-      "kind": "AutoGridLayout",
-      "spec": {
-        "maxColumnCount": 3,
-        "columnWidthMode": "standard",
-        "rowHeightMode": "standard",
-        "items": [
-          {
-            "kind": "AutoGridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-1"
-              }
-            }
-          },
-          {
-            "kind": "AutoGridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-2"
-              }
-            }
-          },
-          {
-            "kind": "AutoGridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-3"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "links": [],
-    "liveNow": false,
-    "preload": false,
-    "tags": [],
-    "timeSettings": {
-      "timezone": "browser",
-      "from": "now-6h",
-      "to": "now",
-      "autoRefresh": "",
-      "autoRefreshIntervals": [
-        "5s",
-        "10s",
-        "30s",
-        "1m",
-        "5m",
-        "15m",
-        "30m",
-        "1h",
-        "2h",
-        "1d"
+  "refresh": "30s",
+  "graphTooltip": 1,
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "AtlasPay",
+      "tags": [
+        "AtlasPay"
       ],
-      "hideTimepicker": false,
-      "fiscalYearStartMonth": 0
-    },
-    "title": "AtlasPay - Logs",
-    "variables": [
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": [
       {
-        "kind": "CustomVariable",
-        "spec": {
-          "name": "service",
-          "query": "Finance : finance, Identity : identity, Notification : notification, Web : web, Keycloak : keycloak",
-          "current": {
-            "text": "Finance",
-            "value": "finance"
-          },
-          "options": [],
-          "multi": false,
-          "includeAll": false,
-          "label": "Application",
-          "hide": "dontHide",
-          "skipUrlSync": false,
-          "allowCustomValue": true,
-          "valuesFormat": "csv"
-        }
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "cg7v1co2tyk8we"
+        },
+        "name": "namespace",
+        "label": "Namespace",
+        "query": "label_values(namespace)",
+        "definition": "label_values(namespace)",
+        "regex": "",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1
       },
       {
-        "kind": "CustomVariable",
-        "spec": {
-          "name": "severity",
-          "query": "All : .*, Information : info, Warning : warn|warning, Error : error|critical|fatal, Debug : debug, Trace : trace, Unknown : unknown",
-          "current": {
-            "text": "All",
-            "value": ".*"
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "cg7v1co2tyk8we"
+        },
+        "name": "app",
+        "label": "Application",
+        "query": "label_values({namespace=~\"$namespace\"}, app)",
+        "definition": "label_values({namespace=~\"$namespace\"}, app)",
+        "regex": "/^(.+?)(?:-api|-worker|-db)?$/",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1
+      },
+      {
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "cg7v1co2tyk8we"
+        },
+        "name": "container",
+        "label": "Workload",
+        "query": "label_values({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\"}, container)",
+        "definition": "label_values({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\"}, container)",
+        "regex": "",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1
+      },
+      {
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "cg7v1co2tyk8we"
+        },
+        "name": "pod",
+        "label": "Pod",
+        "query": "label_values({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\"}, pod)",
+        "definition": "label_values({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\"}, pod)",
+        "regex": "",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1
+      },
+      {
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "cg7v1co2tyk8we"
+        },
+        "name": "level",
+        "label": "Severity",
+        "query": "label_values({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\"}, level)",
+        "definition": "label_values({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\"}, level)",
+        "regex": "",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Log volume · lines / minute",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "cg7v1co2tyk8we"
+      },
+      "type": "timeseries",
+      "description": "Log volume · lines / minute for the selected series. Gaps indicate unavailable samples.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "cg7v1co2tyk8we"
           },
-          "options": [],
-          "multi": false,
-          "includeAll": false,
-          "label": "Log Level",
-          "hide": "dontHide",
-          "skipUrlSync": false,
-          "allowCustomValue": true,
-          "valuesFormat": "csv"
+          "expr": "sum by (level) (count_over_time({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\",level=~\"$level\"}[1m]))",
+          "legendFormat": "{{level}}",
+          "queryType": "range",
+          "editorMode": "code",
+          "maxLines": 300
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 1,
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
       }
-    ],
-    "preferences": {
-      "layout": {
-        "kind": "AutoGridLayout",
-        "spec": {
-          "maxColumnCount": 3,
-          "columnWidthMode": "standard",
-          "rowHeightMode": "standard",
-          "items": []
+    },
+    {
+      "id": 2,
+      "title": "Errors and critical events / minute",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "cg7v1co2tyk8we"
+      },
+      "type": "timeseries",
+      "description": "Errors and critical events / minute for the selected series. Gaps indicate unavailable samples.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "cg7v1co2tyk8we"
+          },
+          "expr": "sum by (container) (count_over_time({namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\",level=~\"$level\",level=~\"error|critical|fatal\"}[1m]))",
+          "legendFormat": "{{container}}",
+          "queryType": "range",
+          "editorMode": "code",
+          "maxLines": 300
         }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 1,
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Investigate failures",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 1
+      },
+      "type": "row",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 4,
+      "title": "Errors and critical logs",
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "cg7v1co2tyk8we"
+      },
+      "type": "logs",
+      "description": "Latest 300 matching lines. Expand a line for fields and the Tempo link when a trace ID is present.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "cg7v1co2tyk8we"
+          },
+          "expr": "{namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\",level=~\"$level\",level=~\"error|critical|fatal\"}",
+          "legendFormat": "",
+          "queryType": "range",
+          "editorMode": "code",
+          "maxLines": 300
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "prettifyLogMessage": false
+      }
+    },
+    {
+      "id": 5,
+      "title": "Application activity",
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 24,
+        "h": 1
+      },
+      "type": "row",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 6,
+      "title": "APIs and Web",
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "cg7v1co2tyk8we"
+      },
+      "type": "logs",
+      "description": "Latest 300 matching lines. Expand a line for fields and the Tempo link when a trace ID is present.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "cg7v1co2tyk8we"
+          },
+          "expr": "{namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\",level=~\"$level\",container=~\".*-api|web\"} | json msg=\"Message\", trace=\"TraceId\" | line_format `{{if .msg}}{{.msg}}{{if .trace}}  TraceId={{.trace}}{{end}}{{else}}{{__line__}}{{end}}`",
+          "legendFormat": "",
+          "queryType": "range",
+          "editorMode": "code",
+          "maxLines": 300
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "prettifyLogMessage": false
+      }
+    },
+    {
+      "id": 7,
+      "title": "Workers",
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "cg7v1co2tyk8we"
+      },
+      "type": "logs",
+      "description": "Latest 300 matching lines. Expand a line for fields and the Tempo link when a trace ID is present.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "cg7v1co2tyk8we"
+          },
+          "expr": "{namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\",level=~\"$level\",container=~\".*-worker\"} | json msg=\"Message\", trace=\"TraceId\" | line_format `{{if .msg}}{{.msg}}{{if .trace}}  TraceId={{.trace}}{{end}}{{else}}{{__line__}}{{end}}`",
+          "legendFormat": "",
+          "queryType": "range",
+          "editorMode": "code",
+          "maxLines": 300
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "prettifyLogMessage": false
+      }
+    },
+    {
+      "id": 8,
+      "title": "Data and infrastructure",
+      "gridPos": {
+        "x": 0,
+        "y": 47,
+        "w": 24,
+        "h": 1
+      },
+      "type": "row",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 9,
+      "title": "Database",
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "cg7v1co2tyk8we"
+      },
+      "type": "logs",
+      "description": "Latest 300 matching lines. Expand a line for fields and the Tempo link when a trace ID is present.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "cg7v1co2tyk8we"
+          },
+          "expr": "{namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\",level=~\"$level\",container=\"postgres\"}",
+          "legendFormat": "",
+          "queryType": "range",
+          "editorMode": "code",
+          "maxLines": 300
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "prettifyLogMessage": false
+      }
+    },
+    {
+      "id": 10,
+      "title": "Infrastructure",
+      "gridPos": {
+        "x": 0,
+        "y": 60,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "cg7v1co2tyk8we"
+      },
+      "type": "logs",
+      "description": "Latest 300 matching lines. Expand a line for fields and the Tempo link when a trace ID is present.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "cg7v1co2tyk8we"
+          },
+          "expr": "{namespace=~\"$namespace\",app=~\"$app(-api|-worker|-db)?\",container=~\"$container\",pod=~\"$pod\",level=~\"$level\",container!~\".*-api|.*-worker|web|postgres\"}",
+          "legendFormat": "",
+          "queryType": "range",
+          "editorMode": "code",
+          "maxLines": 300
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "prettifyLogMessage": false
       }
     }
-  }
+  ]
 }

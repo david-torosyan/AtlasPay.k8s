@@ -22,3 +22,24 @@ data:
       editable: false
       jsonData:
         pdcInjected: false
+        tracesToLogsV2:
+          datasourceUid: cg7v1co2tyk8we
+          spanStartTimeShift: -2m
+          spanEndTimeShift: 2m
+          tags:
+          - key: service.name
+            value: container
+          filterByTraceID: true
+          filterBySpanID: false
+        tracesToMetrics:
+          datasourceUid: prometheus
+          spanStartTimeShift: -5m
+          spanEndTimeShift: 5m
+          tags:
+          - key: service.name
+            value: job
+          queries:
+          - name: Process working set
+            query: 'sum by (job) (dotnet_process_memory_working_set_bytes{$${__tags}})'
+          - name: HTTP requests per second
+            query: 'sum by (job) (rate(http_server_request_duration_seconds_count{$${__tags}}[5m]))'

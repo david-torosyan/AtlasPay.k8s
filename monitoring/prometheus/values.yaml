@@ -2,6 +2,15 @@ alertmanager:
   enabled: false
 
 grafana:
+  sidecar:
+    dashboards:
+      enabled: true
+      folderAnnotation: atlaspay-folder
+      provider:
+        foldersFromFilesStructure: true
+    datasources:
+      enabled: true
+      uid: prometheus
   enabled: true
 
   resources:
