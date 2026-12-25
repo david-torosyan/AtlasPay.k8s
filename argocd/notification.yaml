@@ -5,6 +5,10 @@ metadata:
   name: notification
   namespace: argocd
 
+  annotations:
+    notifications.argoproj.io/subscribe.on-deployment-succeeded.github: ""
+    notifications.argoproj.io/subscribe.on-deployment-failed.github: ""
+
 spec:
   project: default
 
