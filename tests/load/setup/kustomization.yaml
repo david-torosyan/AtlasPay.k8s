@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: load-testing
+
+resources:
+- namespace.yaml
+
+# Jobs are submitted separately with kubectl create and need stable references.
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+- name: atlaspay-k6-scripts
+  files:
+  - atlaspay.js
+- name: atlaspay-k6-settings
+  literals:
+  - VUS=2
+  - SECONDS_TO_RUN=30
+  - K6_PROMETHEUS_RW_SERVER_URL=http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/write
+  - K6_PROMETHEUS_RW_TREND_STATS=avg,min,med,max,p(90),p(95),p(99)
+  - K6_PROMETHEUS_RW_PUSH_INTERVAL=5s

@@ -55,6 +55,27 @@
           "type": "prometheus",
           "uid": "prometheus"
         },
+        "name": "route",
+        "label": "HTTP route",
+        "query": "label_values(k6_http_reqs_total{testid=~\"$testid\"}, name)",
+        "definition": "label_values(k6_http_reqs_total{testid=~\"$testid\"}, name)",
+        "regex": "",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1
+      },
+      {
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
         "name": "service",
         "label": "Application service",
         "query": "label_values(http_server_request_duration_seconds_count, job)",
@@ -160,7 +181,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum (max_over_time(k6_http_reqs_total{testid=~\"$testid\"}[$__range]))",
+          "expr": "sum (max_over_time(k6_http_reqs_total{testid=~\"$testid\",name=~\"$route\"}[$__range]))",
           "legendFormat": "Requests · selected runs",
           "editorMode": "code",
           "instant": true,
@@ -225,7 +246,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "max(last_over_time(k6_http_req_failed_rate{testid=~\"$testid\"}[$__range]))",
+          "expr": "max(last_over_time(k6_http_req_failed_rate{testid=~\"$testid\",name=~\"$route\"}[$__range]))",
           "legendFormat": "Worst final HTTP failure",
           "editorMode": "code",
           "instant": true,
@@ -447,7 +468,7 @@
         "uid": "prometheus"
       },
       "type": "timeseries",
-      "description": "15-second counter rate per test. Requires at least two remote-write samples.",
+      "description": "Per-route throughput by test over 15 seconds. Requires two remote-write samples.",
       "targets": [
         {
           "refId": "A",
@@ -455,8 +476,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (testid) (rate(k6_http_reqs_total{testid=~\"$testid\"}[15s]))",
-          "legendFormat": "{{testid}}",
+          "expr": "sum by (testid, name) (rate(k6_http_reqs_total{testid=~\"$testid\",name=~\"$route\"}[15s]))",
+          "legendFormat": "{{testid}} ? {{name}}",
           "editorMode": "code",
           "instant": false,
           "range": true
@@ -524,8 +545,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "k6_http_req_duration_avg{testid=~\"$testid\"}",
-          "legendFormat": "{{testid}} · avg · {{status}}",
+          "expr": "k6_http_req_duration_avg{testid=~\"$testid\",name=~\"$route\"}",
+          "legendFormat": "{{testid}} · avg · {{name}} ? {{status}}",
           "editorMode": "code",
           "instant": false,
           "range": true
@@ -536,8 +557,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "k6_http_req_duration_p90{testid=~\"$testid\"}",
-          "legendFormat": "{{testid}} · p90 · {{status}}",
+          "expr": "k6_http_req_duration_p90{testid=~\"$testid\",name=~\"$route\"}",
+          "legendFormat": "{{testid}} · p90 · {{name}} ? {{status}}",
           "editorMode": "code",
           "instant": false,
           "range": true
@@ -548,8 +569,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "k6_http_req_duration_p95{testid=~\"$testid\"}",
-          "legendFormat": "{{testid}} · p95 · {{status}}",
+          "expr": "k6_http_req_duration_p95{testid=~\"$testid\",name=~\"$route\"}",
+          "legendFormat": "{{testid}} · p95 · {{name}} ? {{status}}",
           "editorMode": "code",
           "instant": false,
           "range": true
@@ -560,8 +581,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "k6_http_req_duration_p99{testid=~\"$testid\"}",
-          "legendFormat": "{{testid}} · p99 · {{status}}",
+          "expr": "k6_http_req_duration_p99{testid=~\"$testid\",name=~\"$route\"}",
+          "legendFormat": "{{testid}} · p99 · {{name}} ? {{status}}",
           "editorMode": "code",
           "instant": false,
           "range": true
@@ -767,8 +788,8 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "k6_http_req_failed_rate{testid=~\"$testid\"}",
-          "legendFormat": "{{testid}} · {{status}}",
+          "expr": "k6_http_req_failed_rate{testid=~\"$testid\",name=~\"$route\"}",
+          "legendFormat": "{{testid}} · {{name}} ? {{status}}",
           "editorMode": "code",
           "instant": false,
           "range": true

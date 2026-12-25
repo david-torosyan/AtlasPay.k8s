@@ -1,5 +1,9 @@
 ﻿# AtlasPay monitoring
 
+## Run k6 across AtlasPay
+
+See the [Kubernetes load tests](../tests/load/README.md) for smoke Jobs and authenticated customer traffic. New Jobs use their generated Job name as the Grafana test ID. The original Finance test uses its pod name.
+
 ## Deploy to the existing cluster
 
 From the workspace root in a PowerShell session with kubectl access, check the current context and Grafana sidecars. The expected namespace is monitoring. The existing stack release is inferred from the application endpoint. Verify the release name with Helm.
@@ -12,9 +16,7 @@ kubectl -n monitoring get pods,svc,pvc
 kubectl -n monitoring get configmap -l grafana_dashboard=1
 kubectl -n monitoring get configmap -l grafana_datasource=1
 ./Publish-Grafana.ps1
-./Test-Queries.ps1 -Offline
 ./Publish-Grafana.ps1 -Apply
-./Test-Queries.ps1
 kubectl -n monitoring logs deployment/monitoring-grafana -c grafana --since=10m
 kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80
 ```
@@ -49,7 +51,7 @@ The existing sidecars should pick up changes without a restart. The AtlasPay fol
 
 Edit the classic schema 41 JSON under grafana/dashboards. Keep the dashboard UID, file name and ConfigMap name stable. The four original UIDs came from v2 metadata.name. Omit generated server metadata and database IDs. Add a generator entry for each new file and update the expected counts in Publish-Grafana.ps1. Keep Loki and Tempo provisioning under grafana/datasources. Render with `kubectl kustomize grafana` and repeat the deployment steps above. Restore existing maps with `kubectl apply -f ./backups/<timestamp>` after reviewing the backup. This leaves newly created maps intact. Git history also preserves the four previous exports.
 
-Test-Queries.ps1 checks target and variable UIDs and substitutes default filters. The online mode requires services/proxy access and executes the expressions against Prometheus, Loki and Tempo using the Kubernetes API. An empty response is a warning. It uses instant Prometheus queries and backend default search windows. Use Grafana Query Inspector to check actual time ranges, multi-selection, units and rendered results. Test these in Explore after generating representative traffic.
+Use Grafana Query Inspector to check actual time ranges, multi-selection, units and rendered results. Test these in Explore after generating representative traffic.
 
 ```promql
 count by (job, instance) (dotnet_process_memory_working_set_bytes)
@@ -94,7 +96,6 @@ helm install loki grafana-community/loki --version (Read-Host 'Loki chart versio
 helm install tempo grafana-community/tempo --version (Read-Host 'Tempo chart version') -n monitoring -f tempo/values.yaml --wait --timeout 15m
 helm install alloy grafana/alloy --version (Read-Host 'Alloy chart version') -n monitoring -f alloy/values.yaml --wait --timeout 15m
 ./Publish-Grafana.ps1 -Apply
-./Test-Queries.ps1
 ```
 
 Restore application workloads and secrets through their existing release process. The monitoring manifests recreate configuration. Historical telemetry requires separate storage backups. Never remove PVCs as a provisioning repair.

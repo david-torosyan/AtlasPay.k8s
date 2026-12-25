@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: load-testing
 
 resources:
-- namespace.yaml
+- setup/namespace.yaml
 - finance-job.yaml
 
 configMapGenerator:
