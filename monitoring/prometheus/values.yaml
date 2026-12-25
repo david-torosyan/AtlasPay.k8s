@@ -18,6 +18,7 @@ kubeEtcd:
 prometheus:
   prometheusSpec:
     enableOTLPReceiver: true
+    enableRemoteWriteReceiver: true
 
     resources:
       limits:
@@ -28,3 +29,13 @@ prometheus:
         memory: 512Mi
 
     retention: 24h
+
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: standard
+          accessModes:
+          - ReadWriteOnce
+          resources:
+            requests:
+              storage: 5Gi

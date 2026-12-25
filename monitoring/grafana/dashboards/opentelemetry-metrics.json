@@ -229,7 +229,7 @@
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
             }
           },
-          "regex": "/^atlaspay-.*$/",
+          "regex": "/^((finance|identity|notification)-(api|worker)|web)$/",
           "regexApplyTo": "value",
           "sort": "disabled",
           "definition": "label_values(http_server_request_duration_seconds_count,job)",

@@ -1116,8 +1116,8 @@
         "spec": {
           "name": "application",
           "current": {
-            "text": "atlaspay-finance-api",
-            "value": "atlaspay-finance-api"
+            "text": "finance-api",
+            "value": "finance-api"
           },
           "label": "Application",
           "hide": "dontHide",
@@ -1137,7 +1137,7 @@
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
             }
           },
-          "regex": "/^atlaspay-.*$/",
+          "regex": "/^((finance|identity|notification)-(api|worker)|web)$/",
           "regexApplyTo": "value",
           "sort": "disabled",
           "definition": "label_values(target_info,job)",
