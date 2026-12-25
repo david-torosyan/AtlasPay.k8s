@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: grafana-datasource-loki
+  namespace: monitoring
+  labels:
+    grafana_datasource: "1"
+
+data:
+  loki.yaml: |
+    apiVersion: 1
+
+    datasources:
+    - name: loki
+      uid: cg7v1co2tyk8we
+      type: loki
+      access: proxy
+      url: http://loki-gateway.monitoring.svc.cluster.local
+      isDefault: false
+      basicAuth: false
+      editable: false
+      jsonData:
+        pdcInjected: false
