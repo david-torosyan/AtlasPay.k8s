@@ -1,2 +1,4 @@
 # Kubernetes secrets
 **/overlays/local
+argocd/notifications.yaml
+*.pem
