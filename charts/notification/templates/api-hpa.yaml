@@ -1,11 +1,11 @@
 {{- if .Values.api.autoscaling.enabled }}
-appVersion: autoscaling/v2
+apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 
 metadata:
   name: notification-api
   namespace: {{ .Values.namespace }}
-  labels: {{-include "notification.labels" . | nindent 4 }}
+  labels: {{- include "notification.labels" . | nindent 4 }}
 
 spec:
   scaleTargetRef:
@@ -28,5 +28,5 @@ spec:
     scaleUp:
       stabilizationWindowSeconds:  {{ .Values.api.autoscaling.scaleUpStabilizationWindowSeconds }}
     scaleDown:
-      stabilizationWindowSeconds:  {{ .Values.api.autoscaling.scaleUpStabilizationWindowSeconds }}
+      stabilizationWindowSeconds:  {{ .Values.api.autoscaling.scaleDownStabilizationWindowSeconds  }}
 {{- end }}
