@@ -50,7 +50,7 @@ worker:
   replicaCount: 1
 
   autoscaling:
-    enabled: false
+    enabled: true
     minReplicas: 1
     maxReplicas: 5
     pollingInterval: 15
@@ -58,17 +58,21 @@ worker:
     scaleDownStabilizationWindowSeconds: 300
 
     postgresql:
-      host: finance-db.atlaspay.svc.cluster.local
+      host: identity-db.atlaspay.svc.cluster.local
       port: "5432"
-      database: atlaspay_finance
-      username: atlaspay
+      database: atlaspay_identity
+      username: identity_app
       passwordFromEnv: POSTGRES_PASSWORD
       sslmode: disable
       targetQueryValue: "100"
       query: |
         SELECT COUNT(*)
-        FROM outbox_messages
-        WHERE published_at IS NULL;
+        FROM public."OutboxMessages"
+        WHERE "ProcessedAt" IS NULL
+          AND (
+            "NextAttemptAt" IS NULL
+            OR "NextAttemptAt" <= NOW()
+          );
 
   image:
     repository: docker.io/davidtorosyan/atlaspay-identity-worker

@@ -46,7 +46,7 @@ worker:
   replicaCount: 1
 
   autoscaling:
-    enabled: false
+    enabled: true
     minReplicas: 1
     maxReplicas: 5
     pollingInterval: 15
@@ -63,8 +63,9 @@ worker:
       targetQueryValue: "100"
       query: |
         SELECT COUNT(*)
-        FROM outbox_messages
-        WHERE published_at IS NULL;
+        FROM public.outbox_messages
+        WHERE published_at IS NULL
+          AND next_attempt_at <= NOW();
 
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-worker
