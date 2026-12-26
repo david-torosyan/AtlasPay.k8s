@@ -6,8 +6,10 @@ metadata:
   labels: {{- include "identity.labels" . | nindent 4 }}
 
 spec:
+  {{- if not .Values.api.autoscaling.enabled }}
   replicas: {{ .Values.api.replicaCount }}
-
+  {{- end }}
+  
   selector:
     matchLabels:
       app: {{ .Values.appName }}
