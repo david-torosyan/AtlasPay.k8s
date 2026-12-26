@@ -17,12 +17,12 @@ spec:
   maxReplicas: {{ .Values.api.autoscaling.maxReplicas }}
 
   metrics:
-   - type: Resource
-     resource:
-       name: cpu
-       target:
-         type: Utilization
-         averageUtilization: {{ .Values.api.autoscaling.targetCPUUtilizationPercentage }}
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: {{ .Values.api.autoscaling.targetCPUUtilizationPercentage }}
 
   behavior:
     scaleUp:
