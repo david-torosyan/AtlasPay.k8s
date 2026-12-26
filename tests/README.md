@@ -56,10 +56,12 @@ Stop if the lookup fails. Check `FROM_ACCOUNT_ID`, `TO_ACCOUNT_ID`, `AMOUNT` and
 
 ## Test reference
 
-Each script runs one job. The launcher runs locally. To run all four health checks, first start the Identity port forward under [Targets](#targets).
+Each script runs one job. The launcher runs locally. Pass `finance`, `identity`, `notification` or `web` after `-Health` to check only that service. Omit the service to check all four. For any run that includes Identity, first start the Identity port forward under [Targets](#targets).
 
 ```powershell
 ./Run-K6.ps1 -List
+./Run-K6.ps1 -Health finance
+./Run-K6.ps1 -Health -Service identity
 ./Run-K6.ps1 -Health
 ./Run-K6.ps1 -Job endpoints/web/config -Vus 5 -Iterations 20
 

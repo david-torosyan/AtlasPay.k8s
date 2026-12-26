@@ -4,9 +4,13 @@ param(
     [switch] $List,
 
     [Parameter(Mandatory, Position = 0, ParameterSetName = 'Single')]
+    [Parameter(Position = 0, ParameterSetName = 'Health')]
+    [Alias('Service')]
+    [ValidateNotNullOrEmpty()]
     [string] $Job,
 
     [Parameter(Mandatory, ParameterSetName = 'Health')]
+    [Alias('Helth')]
     [switch] $Health,
 
     [Parameter(ParameterSetName = 'Single')]
@@ -35,6 +39,15 @@ if ($PSCmdlet.ParameterSetName -eq 'List') {
 
 if ($Health) {
     $selected = $jobs.Keys | Where-Object { $_ -like 'health/*' } | Sort-Object
+    if ($Job) {
+        $Service = $Job
+        $match = $selected | Where-Object { $_ -eq "health/$Service" }
+        if (!$match) {
+            $available = ($selected -replace '^health/', '') -join ', '
+            throw "Unknown health service '$Service'. Choose from $available."
+        }
+        $selected = @($match)
+    }
 } else {
     $Job = $Job.Replace('\', '/') -replace '\.js$', ''
     if (!$jobs.ContainsKey($Job)) { throw "Unknown job '$Job'. Use -List to see job names." }
