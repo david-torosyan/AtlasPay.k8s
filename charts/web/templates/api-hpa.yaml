@@ -1,4 +1,4 @@
-{{- if .Values.api.autoscaling.enabled }}
+{{- if .Values.autoscaling.enabled }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 
@@ -22,7 +22,7 @@ spec:
       name: cpu
       target:
         type: Utilization
-        averageUtilization: {{ .Values.api.autoscaling.targetCPUUtilizationPercentage }}
+        averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
 
   behavior:
     scaleUp:
