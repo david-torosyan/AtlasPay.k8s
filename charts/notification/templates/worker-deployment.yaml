@@ -5,7 +5,10 @@ metadata:
   namespace: {{ .Values.namespace }}
   labels: {{- include "notification.labels" . | nindent 4 }}
 spec:
+  {{- if not .Values.worker.autoscaling.enabled }}
   replicas: {{ .Values.worker.replicaCount }}
+  {{- end }}
+  
   selector:
     matchLabels:
       app: notification-worker

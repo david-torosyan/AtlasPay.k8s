@@ -1,0 +1,41 @@
+{{- if .Values.worker.autoscaling.enabled }}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+
+metadata:
+  name: notification-worker
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "notification.labels" . | nindent 4 }}
+
+spec:
+  scaleTargetRef:
+    name: notification-worker
+
+  minReplicaCount: {{ .Values.worker.autoscaling.minReplicas }}
+  maxReplicaCount: {{ .Values.worker.autoscaling.maxReplicas }}
+  pollingInterval: {{ .Values.worker.autoscaling.pollingInterval }}
+
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+        scaleDown:
+          stabilizationWindowSeconds: 300
+
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: {{ .Values.worker.autoscaling.kafka.bootstrapServers | quote }}
+        consumerGroup: {{ .Values.worker.autoscaling.kafka.finance.consumerGroup | quote }}
+        topic: {{ .Values.worker.autoscaling.kafka.finance.topic | quote }}
+        lagThreshold: {{ .Values.worker.autoscaling.kafka.finance.lagThreshold | quote }}
+
+    - type: kafka
+      metadata:
+        bootstrapServers: {{ .Values.worker.autoscaling.kafka.bootstrapServers | quote }}
+        consumerGroup: {{ .Values.worker.autoscaling.kafka.identity.consumerGroup | quote }}
+        topic: {{ .Values.worker.autoscaling.kafka.identity.topic | quote }}
+        lagThreshold: {{ .Values.worker.autoscaling.kafka.identity.lagThreshold | quote }}
+{{- end }}
