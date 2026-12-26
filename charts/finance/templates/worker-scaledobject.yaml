@@ -1,0 +1,38 @@
+{{- if .Values.worker.autoscaling.enabled }}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+
+metadata:
+  name: finance-worker
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "finance.labels" . | nindent 4 }}
+
+spec:
+  scaleTargetRef:
+    name: finance-worker
+
+  minReplicaCount: {{ .Values.worker.autoscaling.minReplicas }}
+  maxReplicaCount: {{ .Values.worker.autoscaling.maxReplicas }}
+  pollingInterval: {{ .Values.worker.autoscaling.pollingInterval }}
+
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: {{ .Values.worker.autoscaling.scaleUpStabilizationWindowSeconds }}
+        scaleDown:
+          stabilizationWindowSeconds: {{ .Values.worker.autoscaling.scaleDownStabilizationWindowSeconds }}
+
+  triggers:
+    - type: postgresql
+      metadata:
+        host: {{ .Values.worker.autoscaling.postgresql.host | quote }}
+        port: {{ .Values.worker.autoscaling.postgresql.port | quote }}
+        dbName: {{ .Values.worker.autoscaling.postgresql.database | quote }}
+        userName: {{ .Values.worker.autoscaling.postgresql.username | quote }}
+        passwordFromEnv: {{ .Values.worker.autoscaling.postgresql.passwordFromEnv | quote }}
+        sslmode: {{ .Values.worker.autoscaling.postgresql.sslmode | quote }}
+        targetQueryValue: {{ .Values.worker.autoscaling.postgresql.targetQueryValue | quote }}
+        query: {{ .Values.worker.autoscaling.postgresql.query | quote }}
+{{- end }}

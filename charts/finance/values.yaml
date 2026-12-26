@@ -44,6 +44,28 @@ api:
 
 worker:
   replicaCount: 1
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 5
+    pollingInterval: 15
+    scaleUpStabilizationWindowSeconds: 0
+    scaleDownStabilizationWindowSeconds: 300
+
+    postgresql:
+      host: finance-db.atlaspay.svc.cluster.local
+      port: "5432"
+      database: atlaspay_finance
+      username: atlaspay
+      passwordFromEnv: POSTGRES_PASSWORD
+      sslmode: disable
+      targetQueryValue: "100"
+      query: |
+        SELECT COUNT(*)
+        FROM outbox_messages
+        WHERE published_at IS NULL;
+
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-worker
     tag: "1.0"
