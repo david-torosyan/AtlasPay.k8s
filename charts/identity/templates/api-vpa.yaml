@@ -1,0 +1,27 @@
+{{- if .Values.api.vpa.enabled }}
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+
+metadata:
+  name: identity-api
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "identity.labels" . | nindent 4 }}
+
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: identity-api
+
+  updatePolicy:
+    updateMode: {{ .Values.api.vpa.updateMode | quote }}
+  
+  resourcePolicy:
+    containerPolicies:
+      - containerName: identity-api
+        controlledResources:
+          - cpu
+          - memory
+        controlledValues: RequestsOnly
+{{- end }}

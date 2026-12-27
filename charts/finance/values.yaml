@@ -10,6 +10,10 @@ api:
     scaleUpStabilizationWindowSeconds: 0
     scaleDownStabilizationWindowSeconds: 300
 
+  vpa:
+    enabled: true
+    updateMode: "Off"
+
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-api
     tag: "1.1.0"
@@ -52,6 +56,10 @@ worker:
     pollingInterval: 15
     scaleUpStabilizationWindowSeconds: 0
     scaleDownStabilizationWindowSeconds: 300
+
+  vpa:
+    enabled: true
+    updateMode: "Off"
 
     postgresql:
       host: finance-db.atlaspay.svc.cluster.local

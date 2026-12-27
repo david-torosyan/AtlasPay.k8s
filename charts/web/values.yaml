@@ -2,6 +2,10 @@ namespace: atlaspay
 name: web
 
 replicaCount: 1
+vpa:
+  enabled: true
+  updateMode: "Off"
+
 autoscaling:
   enabled: true
   minReplicas: 1

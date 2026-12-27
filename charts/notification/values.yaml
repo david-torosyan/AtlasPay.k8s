@@ -1,6 +1,11 @@
 namespace: atlaspay
 api:
   replicaCount: 1
+
+  vpa:
+    enabled: true
+    updateMode: "Off"
+
   autoscaling:
     enabled: true
     minReplicas: 1
@@ -42,6 +47,10 @@ api:
 
 worker:
   replicaCount: 1
+
+  vpa:
+    enabled: true
+    updateMode: "Off"
 
   autoscaling:
     enabled: true

@@ -1,0 +1,27 @@
+{{- if .Values.api.vpa.enabled }}
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+
+metadata:
+  name: finance-api
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "finance.labels" . | nindent 4 }}
+
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: finance-api
+
+  updatePolicy:
+    updateMode: {{ .Values.api.vpa.updateMode | quote }}
+  
+  resourcePolicy:
+    containerPolicies:
+      - containerName: finance-api
+        controlledResources:
+          - cpu
+          - memory
+        controlledValues: RequestsOnly
+{{- end }}
