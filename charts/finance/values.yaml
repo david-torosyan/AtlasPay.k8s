@@ -57,10 +57,6 @@ worker:
     scaleUpStabilizationWindowSeconds: 0
     scaleDownStabilizationWindowSeconds: 300
 
-  vpa:
-    enabled: true
-    updateMode: "Off"
-
     postgresql:
       host: finance-db.atlaspay.svc.cluster.local
       port: "5432"
@@ -74,6 +70,10 @@ worker:
         FROM public.outbox_messages
         WHERE published_at IS NULL
           AND next_attempt_at <= NOW();
+
+  vpa:
+    enabled: true
+    updateMode: "Off"
 
   image:
     repository: docker.io/davidtorosyan/atlaspay-finance-worker

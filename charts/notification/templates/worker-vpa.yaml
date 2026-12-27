@@ -3,23 +3,23 @@ apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 
 metadata:
-  name: identity-worker
+  name: notification-worker
   namespace: {{ .Values.namespace }}
   labels:
-    {{- include "identity.labels" . | nindent 4 }}
+    {{- include "notification.labels" . | nindent 4 }}
 
 spec:
   targetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: identity-worker
+    name: notification-worker
 
   updatePolicy:
     updateMode: {{ .Values.worker.vpa.updateMode | quote }}
 
   resourcePolicy:
     containerPolicies:
-      - containerName: identity-worker
+      - containerName: notification-worker
         controlledResources:
           - cpu
           - memory
