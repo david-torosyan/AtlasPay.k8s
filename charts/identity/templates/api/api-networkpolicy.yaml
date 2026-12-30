@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: identity-api-ingress
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "identity.labels" . | nindent 4 }}
+
+spec:
+  podSelector:
+    matchLabels:
+      app: identity-api
+
+  policyTypes:
+    - Ingress
+
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: web
+      ports:
+        - protocol: TCP
+          port: 8080
