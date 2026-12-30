@@ -17,7 +17,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include (print $.Template.BasePath "/api-configmap.yaml") . | sha256sum }}
+        checksum/config: {{ include (print $.Template.BasePath "api/api-configmap.yaml") . | sha256sum }}
       labels:
         app: {{ .Values.appName }}
         {{- include "identity.labels" . | nindent 8 }}
