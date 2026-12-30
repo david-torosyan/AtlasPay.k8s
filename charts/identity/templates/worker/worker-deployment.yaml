@@ -15,7 +15,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include (print $.Template.BasePath "worker/worker-configmap.yaml") . | sha256sum }}
+        checksum/config: {{ include (print $.Template.BasePath "/worker/worker-configmap.yaml") . | sha256sum }}
       labels:
         app: identity-worker
         {{- include "identity.labels" . | nindent 8 }}
