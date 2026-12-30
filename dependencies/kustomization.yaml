@@ -26,11 +26,11 @@ resources:
 - postgres/finance-db/finance-db-statefulset.yaml
 
 - postgres/identity-db/identity-db-config.yaml
-- postgres/identity-db/identity-db-network-policy.yaml
+- postgres/identity-db/identity-db-networkpolicy.yaml
 - postgres/identity-db/identity-db-service.yaml
 - postgres/identity-db/identity-db-statefulset.yaml
 
 - postgres/notification-db/notification-db-config.yaml
 - postgres/notification-db/notification-db-service.yaml
-- postgres/notification-db/notification-db-network-policy.yaml
+- postgres/notification-db/notification-db-networkpolicy.yaml
 - postgres/notification-db/notification-db-statefulset.yaml
