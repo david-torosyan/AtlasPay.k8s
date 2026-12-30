@@ -6,6 +6,7 @@ namespace: monitoring
 resources:
 - datasources/loki.yaml
 - datasources/tempo.yaml
+- ingress.yaml
 
 configMapGenerator:
 - name: grafana-dashboard-dotnet-runtime
