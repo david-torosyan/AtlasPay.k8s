@@ -23,6 +23,8 @@ spec:
         {{- include "finance.labels" . | nindent 8 }}
 
     spec:
+      serviceAccountName: finance-api
+      automountServiceAccountToken: false
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
 
