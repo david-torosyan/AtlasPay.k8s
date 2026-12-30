@@ -1,0 +1,52 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kafka-ingress
+  namespace: atlaspay
+
+spec:
+  podSelector:
+    matchLabels:
+      app: kafka
+
+  policyTypes:
+    - Ingress
+
+  ingress:
+    # Allow AtlasPay Kafka clients
+    - from:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - finance-worker
+                  - identity-worker
+                  - notification-worker
+                  - kafka-topic-initializer
+      ports:
+        - protocol: TCP
+          port: 9092
+
+    # Allow KEDA to monitor Kafka consumer lag
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: keda
+          podSelector:
+            matchLabels:
+              app: keda-operator
+      ports:
+        - protocol: TCP
+          port: 9092
+
+    # Allow internal Kafka communication
+    - from:
+        - podSelector:
+            matchLabels:
+              app: kafka
+      ports:
+        - protocol: TCP
+          port: 9092
+        - protocol: TCP
+          port: 9093
