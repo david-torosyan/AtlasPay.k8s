@@ -6,3 +6,4 @@ resources:
 
 - policies/resource-quota.yaml
 - policies/limit-range.yaml
+- default-deny-ingress.yaml
