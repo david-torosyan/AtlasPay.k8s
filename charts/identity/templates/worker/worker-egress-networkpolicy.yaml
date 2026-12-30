@@ -1,0 +1,74 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: identity-worker-egress
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "identity.labels" . | nindent 4 }}
+
+spec:
+  podSelector:
+    matchLabels:
+      app: identity-worker
+
+  policyTypes:
+    - Egress
+
+  egress:
+    # Identity DB
+    - to:
+        - podSelector:
+            matchLabels:
+              app: identity-db
+      ports:
+        - protocol: TCP
+          port: 5432
+
+    # Kafka
+    - to:
+        - podSelector:
+            matchLabels:
+              app: kafka
+      ports:
+        - protocol: TCP
+          port: 9092
+
+    # Prometheus
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+              app.kubernetes.io/instance: monitoring-kube-prometheus-prometheus
+      ports:
+        - protocol: TCP
+          port: 9090
+
+    # Alloy
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: alloy
+              app.kubernetes.io/instance: alloy
+      ports:
+        - protocol: TCP
+          port: 4318
+
+    # DNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
