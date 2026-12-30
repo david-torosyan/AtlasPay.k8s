@@ -16,7 +16,7 @@ resources:
 - mailpit/mailpit-deployment.yaml
 
 - postgres/keycloak-db/keycloak-db-config.yaml
-- postgres/keycloak-db/keycloak-db-network-policy.yaml
+- postgres/keycloak-db/keycloak-db-networkpolicy.yaml
 - postgres/keycloak-db/keycloak-db-service.yaml
 - postgres/keycloak-db/keycloak-db-statefulset.yaml
 
