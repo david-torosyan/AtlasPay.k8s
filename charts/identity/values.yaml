@@ -29,7 +29,7 @@ api:
   config:
     ASPNETCORE_ENVIRONMENT: "Development"
     ASPNETCORE_HTTP_PORTS: "8080"
-    Authentication__Authority: "http://keycloak.atlaspay.test/realms/atlaspay"
+    Authentication__Authority: "https://keycloak.atlaspay.test/realms/atlaspay"
     Authentication__MetadataAddress: "http://keycloak:8080/realms/atlaspay/.well-known/openid-configuration"
     Authentication__Audience: "atlaspay-identity-api"
     Authentication__RequireHttpsMetadata: "false"
