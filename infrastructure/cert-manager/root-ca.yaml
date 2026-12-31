@@ -1,0 +1,21 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: atlaspay-root-ca
+  namespace: cert-manager
+spec:
+  isCA: true
+  commonName: AtlasPay Root CA
+  secretName: atlaspay-root-ca-secret
+  duration: 87600h
+  renewBefore: 720h
+
+  privateKey:
+    algorithm: RSA
+    size: 2048
+    rotationPolicy: Never
+
+  issuerRef:
+    name: atlaspay-selfsigned-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
