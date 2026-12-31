@@ -6,11 +6,15 @@ metadata:
   annotations:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: atlaspay-ca-issuer
 spec:
   ingressClassName: nginx
+
   tls:
     - hosts:
         - argocd.atlaspay.test
+      secretName: argocd-tls
+
   rules:
     - host: argocd.atlaspay.test
       http:
