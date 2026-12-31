@@ -3,8 +3,16 @@ kind: Ingress
 metadata:
   name: keycloak
   namespace: atlaspay
+  annotations:
+    cert-manager.io/cluster-issuer: atlaspay-ca-issuer
 spec:
   ingressClassName: nginx
+
+  tls:
+    - hosts:
+        - keycloak.atlaspay.test
+      secretName: keycloak-tls
+
   rules:
     - host: keycloak.atlaspay.test
       http:

@@ -3,8 +3,16 @@ kind: Ingress
 metadata:
   name: mailpit
   namespace: atlaspay
+  annotations:
+    cert-manager.io/cluster-issuer: atlaspay-ca-issuer
 spec:
   ingressClassName: nginx
+
+  tls:
+    - hosts:
+        - mailpit.atlaspay.test
+      secretName: mailpit-tls
+
   rules:
     - host: mailpit.atlaspay.test
       http:
