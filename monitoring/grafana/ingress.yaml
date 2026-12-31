@@ -3,8 +3,16 @@ kind: Ingress
 metadata:
   name: grafana
   namespace: monitoring
+  annotations:
+    cert-manager.io/cluster-issuer: atlaspay-ca-issuer
 spec:
   ingressClassName: nginx
+
+  tls:
+    - hosts:
+        - grafana.atlaspay.test
+      secretName: grafana-tls
+
   rules:
     - host: grafana.atlaspay.test
       http:
