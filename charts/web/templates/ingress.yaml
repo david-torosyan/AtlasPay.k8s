@@ -5,8 +5,16 @@ metadata:
   name: atlaspay-web
   namespace: {{ .Values.namespace }}
   labels: {{- include "web.labels" . | nindent 4 }}
+  annotations:
+    cert-manager.io/cluster-issuer: {{ .Values.ca.issuer | quote }}
 spec:
   ingressClassName: {{ .Values.ingress.className }}
+
+  tls:
+    - hosts:
+        - {{ .Values.ingress.host | quote }}
+      secretName: {{ .Values.ca.secretName | quote }}
+
   rules:
     - host: {{ .Values.ingress.host | quote }}
       http:

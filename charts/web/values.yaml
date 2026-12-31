@@ -51,6 +51,9 @@ config:
 onboarding:
   existingSecret: atlaspay-application-secrets
   secretKey: ONBOARDING_CLIENT_SECRET
+ca:
+  issuer: atlaspay-ca-issuer
+  secretName: atlaspay-web-tls
 ingress:
   enabled: true
   className: nginx
