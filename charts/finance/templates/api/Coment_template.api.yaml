@@ -1,0 +1,102 @@
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: finance-api
+#   namespace: atlaspay
+#   labels:
+#     app.kubernetes.io/name: finance
+#     app.kubernetes.io/instance: finance
+#     app.kubernetes.io/managed-by: Helm
+#     helm.sh/chart: finance-0.1.0
+
+# spec:
+#   replicas: 5
+
+#   selector:
+#     matchLabels:
+#       app: finance-api
+
+#   template:
+#     metadata:
+#       annotations:
+#         checksum/config: 56f872eb0a4edaacba65d7180479d09b34b5740ee39539868f4c05688933efbc
+#       labels:
+#         app: finance-api
+#         app.kubernetes.io/name: finance
+#         app.kubernetes.io/instance: finance
+#         app.kubernetes.io/managed-by: Helm
+#         helm.sh/chart: finance-0.1.0
+
+#     spec:
+#       serviceAccountName: finance-api
+#       automountServiceAccountToken: false
+#       securityContext:
+#         runAsNonRoot: true
+#         seccompProfile:
+#           type: RuntimeDefault
+#       topologySpreadConstraints:
+#         - maxSkew: 1
+#           topologyKey: "kubernetes.io/hostname"
+#           whenUnsatisfiable: DoNotSchedule
+#           labelSelector:
+#             matchLabels:
+#               app: finance-api
+
+#       containers:
+#         - name: finance-api
+#           image: "docker.io/davidtorosyan/atlaspay-finance-api@sha256:351f6ad73bcc71e131deca5a66de99e0cc53694abce0b897f8142b6c5cd828a0"
+#           imagePullPolicy: IfNotPresent
+
+#           securityContext:
+#             allowPrivilegeEscalation: false
+#             capabilities:
+#               drop:
+#               - ALL
+
+#           ports:
+#             - name: http
+#               containerPort: 8080
+#               protocol: TCP
+
+#           envFrom:
+#             - configMapRef:
+#                 name: finance-api-config
+
+#           env:
+#             - name: POSTGRES_PASSWORD
+#               valueFrom:
+#                 secretKeyRef:
+#                   name: atlaspay-database-secrets
+#                   key: POSTGRES_PASSWORD
+
+#             - name: ConnectionStrings__FinanceDatabase
+#               value: "Host=finance-db;Port=5432;Database=atlaspay_finance;Username=atlaspay;Password=$(POSTGRES_PASSWORD)"
+
+#           resources:
+#             limits:
+#               cpu: 500m
+#               memory: 512Mi
+#             requests:
+#               cpu: 100m
+#               memory: 256Mi
+
+#           startupProbe:
+#             httpGet:
+#               path: /health
+#               port: http
+#             periodSeconds: 5
+#             failureThreshold: 30
+
+#           readinessProbe:
+#             httpGet:
+#               path: /health
+#               port: http
+#             periodSeconds: 10
+#             failureThreshold: 3
+
+#           livenessProbe:
+#             httpGet:
+#               path: /health
+#               port: http
+#             periodSeconds: 20
+#             failureThreshold: 3
